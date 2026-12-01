@@ -11,7 +11,7 @@ Run `python3 -m http.server 8771` in this directory, then open http://localhost:
 - Home: four 300 × 250 units, after For You; after Cook Tonight; after the second video row; and before Bake Club / Most Popular. Section order follows the supplied Home ad map.
 - Recipe: after the description, before Ingredients; and after Similar Recipes.
 - Search results, collection, Summer tag: one unit after each complete six-card group (three rows). Twelve-card demonstration, two units each.
-- Saved page: removed from this prototype, including the page shortcut and app tab. Old Saved URLs return to Home.
+- Saved page and folder flows remain accessible through the app tab. Saved is omitted from the outside review-page shortcuts. No ad placements were specified for Saved.
 
 Each ad unit is 316 points high: 12 top padding, 10 label, 12 gap, 250 creative, 32 bottom padding. Units are labelled Advertisement and use the design's #eee surface and #d0d0ff placeholder.
 
