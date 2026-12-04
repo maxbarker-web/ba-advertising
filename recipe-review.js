@@ -1,7 +1,11 @@
+import {renderFolderRecipe} from './folder-recipe-page.js?v=10';
 import {liveRecipes} from './recipe-data.js?v=9';
 const $=s=>document.querySelector(s),screen=$('#screen'),chrome=$('#chrome'),layers=$('#layers');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>'<img class="icon" src="assets/'+n+'.svg" alt="">';
+const act=(action,label,inner,extra='')=>'<button data-action="'+action+'" aria-label="'+esc(label)+'" '+extra+'>'+inner+'</button>';
+const photo=n=>'assets/'+n;
+const bookmark=(isSaved=false)=>icon(isSaved?'saved-imgBookmark2':'recipe-imgBookmark1');
 const params=new URLSearchParams(location.search);
 let variant=['1','2'].includes(params.get('variant'))?params.get('variant'):'1';
 let active=liveRecipes.find(r=>r.id===params.get('recipe'))?.id||liveRecipes[0].id;
@@ -22,17 +26,16 @@ function controls(){const r=rcp(),plan=slotPlan();$('#review-controls').innerHTM
 function render(preserveAnchor=false){const old=preserveAnchor?anchor():null,r=rcp(),plan=slotPlan(),rating=ratings.get(active)||0;modalOpen=false;screen.inert=false;chrome.inert=false;layers.innerHTML='';
  const qs=new URLSearchParams({variant,recipe:active});history.replaceState(null,'',location.pathname+'?'+qs);
  controls();screen.dataset.variant=variant;screen.dataset.recipe=active;
- let ingredientIndex=0;
- const ingredients='<section id="ingredients" data-anchor="ingredients"><div class="recipe-section-heading"><span class="recipe-chip">Ingredients</span></div><div class="native-ingredient-groups">'+r.ingredientGroups.map(g=>'<div class="native-ingredient-group">'+(g.title?'<h2 class="native-group-title">'+esc(g.title)+'</h2>':'')+'<ul class="ingredients">'+g.items.map(t=>{const i=ingredientIndex++;return '<li><label><span class="ingredient-text">'+esc(t)+'</span><input type="checkbox" data-ingredient="'+i+'" '+(checks.get(active)?.has(i)?'checked':'')+' aria-label="Mark '+esc(t)+' as gathered"><span class="ingredient-check" aria-hidden="true"></span></label></li>';}).join('')+'</ul></div>').join('')+'</div></section>';
-
- const method='<div id="method-heading" data-anchor="method-heading" class="recipe-section-heading method-title"><span class="recipe-chip coral">Method</span><span class="step-count">'+r.steps.length+' steps</span></div>'+'<div class="method">'+r.steps.map((t,i)=>{const n=i+1,section=r.sections[i],prev=r.sections[i-1];return (section&&section!==prev?'<h2 class="method-subsection">'+esc(section)+'</h2>':'')+'<section id="step-'+n+'" data-anchor="step-'+n+'" data-step="'+n+'"><h3>Step '+n+'</h3><p>'+esc(t)+'</p></section>';}).join('')+'</div>';
- const displayRating=rating||Math.round(r.rating);
- const commentUnit='<section id="rating-unit" data-anchor="rating-unit" class="rating-unit native-notes"><div class="native-notes-content"><h2 class="native-notes-title">Recipe rating</h2><div class="native-notes-rating"><strong>'+Math.round(r.rating)+'</strong><div class="native-notes-stars-count"><div class="rating-stars native-notes-stars" aria-label="Rate this recipe">'+Array.from({length:5},(_,i)=>'<button data-rate="'+(i+1)+'" aria-label="Rate '+(i+1)+' stars" aria-pressed="'+(rating===i+1)+'"><span class="native-star '+(i<displayRating?'filled':'unfilled-star')+'" aria-hidden="true"></span></button>').join('')+'</div><span class="native-notes-count">('+r.ratingCount+')</span></div></div><button class="native-notes-button" data-action="comments"><span class="native-comment-icon" aria-hidden="true"><span></span></span>See '+(r.reviewCount??'')+' '+(r.reviewCount===1?'comment':'comments')+'</button></div></section>';
-
- const similar=liveRecipes.filter(x=>x.id!==active).slice(0,3);
- const recirc='<section id="similar-recipes" data-anchor="similar-recipes" class="home-carousel"><h2 class="eyebrow">Similar recipes</h2><div class="horizontal">'+similar.map(x=>'<article class="card large"><button class="card-open" data-open-recipe="'+x.id+'"><img class="card-photo" src="'+x.image+'" alt="'+esc(x.title)+'" loading="lazy"><h2 class="card-title"><span>'+esc(x.title)+'</span></h2></button><div class="byline">'+esc(x.author)+'</div><div class="metadata"><span>'+x.steps.length+' steps</span><span>'+x.rating+' '+icon('recipe-imgStarIcon1')+'</span></div></article>').join('')+'</div></section>';
- screen.innerHTML='<article class="recipe-page"><img class="detail-photo" src="'+r.image+'" alt="'+esc(r.title)+'"><div class="recipe-content"><h1 id="recipe-top" data-anchor="recipe-top">'+esc(r.title)+'</h1><div class="detail-byline"><span>'+esc(r.author)+'</span><span>•</span><time>'+new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'</time></div><div class="facts"><button data-jump="rating-unit"><span>Rating</span><span class="header-rating" aria-label="'+Math.round(r.rating)+' out of 5 stars, '+r.ratingCount+' ratings"><span class="header-stars">'+Array.from({length:5},(_,i)=>'<span class="'+(i<Math.round(r.rating)?'':'unfilled')+'">'+icon('recipe-imgStarIcon1')+'</span>').join('')+'</span><span class="rating-count">('+r.ratingCount+')</span></span></button><div><span>Yield</span><b>'+esc(r.yield)+'</b></div>'+(r.time?'<div><span>Time</span><b>'+esc(r.time)+'</b></div>':'')+'</div><div class="description"><p>'+esc(r.intro)+'</p></div>'+ad('top-ad')+ingredients+method+(variant==='2'?ad('bottom-ad'):'')+commentUnit+(variant!=='2'?ad('bottom-ad'):'')+recirc+'</div></article>';
- chrome.innerHTML='<div class="recipe-back"><a class="round glass" href="'+r.source+'" target="_blank" rel="noopener noreferrer" aria-label="Open live recipe">'+icon('chevronback')+'</a></div><nav class="recipe-nav glass" aria-label="Recipe actions"><button data-action="save" aria-label="'+(saved.has(active)?'Unsave recipe':'Save recipe')+'" aria-pressed="'+saved.has(active)+'">'+icon(saved.has(active)?'saved-imgBookmark2':'recipe-imgBookmark1')+'</button><button data-jump="rating-unit" aria-label="Jump to comments">'+icon('recipe-imgComments1')+'</button><button data-action="share" aria-label="Share this recipe version">'+icon('recipe-imgShareIcon')+'</button></nav>';
+ const adapt=x=>({...x,name:x.title,description:x.intro,image:x.image.replace('assets/',''),time:x.time||'',dateLabel:new Date(x.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase(),avatar:x.id==='stone-fruit-and-salami-panzanella'?'recipe-imgBylineImage.webp':null});
+ renderFolderRecipe({screen,chrome,active,recipe:id=>adapt(liveRecipes.find(x=>x.id===id)),act,esc,photo,icon,bookmark,isSaved:id=>saved.has(id),checked:checks.get(active)||new Set(),state:{ratings:Object.fromEntries(ratings)},testIngredients:r.ingredients,testSteps:r.steps,similarIds:liveRecipes.filter(x=>x.id!==active).slice(0,3).map(x=>x.id)});
+ screen.querySelector('.recipe-content>h1').id='recipe-top';
+ const headers=screen.querySelectorAll('.recipe-section-heading');headers[0].id='ingredients';headers[1].id='method-heading';
+ screen.querySelectorAll('.method>section').forEach((n,i)=>{n.id='step-'+(i+1);n.dataset.step=i+1;});
+ const recirc=screen.querySelector('.recipe-content>.home-carousel');recirc.id='similar-recipes';
+ screen.querySelectorAll('[id]').forEach(n=>n.dataset.anchor=n.id);
+ screen.querySelector('.description').insertAdjacentHTML('afterend',ad('top-ad'));
+ screen.querySelector('#rating-unit').insertAdjacentHTML(variant==='2'?'beforebegin':'afterend',ad('bottom-ad'));
+ if(!r.time)screen.querySelector('.facts>div:last-child').remove();
  if(old){const target=document.getElementById(old.id);if(target){const s=Number(getComputedStyle(document.documentElement).getPropertyValue('--device-scale'))||1;screen.scrollTop+=(target.getBoundingClientRect().top-screen.getBoundingClientRect().top)/s-old.delta;}}else screen.scrollTop=0;
 }
 function changeRecipe(id){if(!liveRecipes.some(r=>r.id===id))return;active=id;render();}
@@ -45,6 +48,12 @@ document.addEventListener('click',async e=>{
  const rate=e.target.closest('[data-rate]');if(rate){ratings.set(active,Number(rate.dataset.rate));render(true);notify('Rating saved in this preview');return;}
  const a=e.target.closest('[data-action]')?.dataset.action;
  if(a==='comments')openComments();if(a==='close')closeModal();
+ if(a==='description'){const d=screen.querySelector('.description');d.classList.toggle('expanded');e.target.closest('button').textContent=d.classList.contains('expanded')?'Less':'More';return;}
+ if(a==='jump-rating'){jump('rating-unit');return;}
+ if(a==='back'){screen.scrollTo({top:0,behavior:'smooth'});return;}
+ if(a==='open-recipe'){changeRecipe(e.target.closest('[data-id]').dataset.id);return;}
+ if(a==='rate'){ratings.set(active,Number(e.target.closest('[data-value]').dataset.value));render(true);notify('Rating saved in this preview');return;}
+ if(a==='card-save'){const id=e.target.closest('[data-id]').dataset.id;saved.has(id)?saved.delete(id):saved.add(id);render(true);notify(saved.has(id)?'Recipe saved in this preview':'Recipe unsaved');return;}
  if(a==='save'){saved.has(active)?saved.delete(active):saved.add(active);render(true);notify(saved.has(active)?'Recipe saved in this preview':'Recipe unsaved');}
  if(a==='share'||a==='copy'){try{await navigator.clipboard.writeText(a==='share'?location.href:rcp().ingredients.join('\n'));notify(a==='share'?'Version link copied':'Ingredients copied');}catch{notify('Use your browser to copy this page link');}}
 });

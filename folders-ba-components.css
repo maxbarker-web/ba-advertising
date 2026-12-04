@@ -1,0 +1,125 @@
+/* Web equivalents of BADesignSystem + AppUI, rather than the Verso web system.
+   Layout sources: XLargeCardView, RecipeCard, RecipeCarousel, SectionHeaderTitleView.
+   Screen geometry and the decorative phone shell remain prototype-specific. */
+@font-face{font-family:"BA Owners Narrow";src:url("assets/OwnersNarrow-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"BA Work Sans";src:url("assets/WorkSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"BA Work Sans";src:url("assets/WorkSans-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+body,button,input,textarea{font-family:var(--ba-font-body);font-synthesis:none}
+.phone,#screen,.sheet,.card,.folder{color:var(--ba-color-text-primary);background:var(--ba-color-surface-primary)}
+.app-header{background:var(--ba-color-surface-feature)}
+/* XLargeCardView: base horizontal inset + XL headline inset = 48 pt per side. */
+.hero-text{padding:var(--ba-space-base) var(--ba-page-gutter) var(--ba-space-lg)}
+.hero-text>button{display:block;width:100%}
+.hero-text h1{font:var(--ba-weight-bold) var(--ba-size-xl)/var(--ba-line-xl) var(--ba-font-display);letter-spacing:var(--ba-tracking-displaysans);max-width:none;width:100%;padding:0 var(--ba-space-xl);margin:0 0 var(--ba-space-sm)}
+.hero-byline{font:var(--ba-weight-regular) var(--ba-size-xs)/var(--ba-line-xxs) var(--ba-font-body);letter-spacing:var(--ba-tracking-sm);margin:0 0 var(--ba-space-sm);gap:var(--ba-space-xs);min-height:30px}
+.hero-text p{font:var(--ba-weight-regular) var(--ba-size-xs2)/var(--ba-line-xxs) var(--ba-font-body);gap:var(--ba-space-xxs);margin:0}
+.hero-media{width:100%;height:auto;aspect-ratio:1}
+.hero-save{right:var(--ba-space-xs);bottom:var(--ba-space-xs)}
+/* Home rows use the same 16 pt content gutter and 12 pt carousel gap. */
+.home-body{background:var(--ba-color-background-secondary);padding:var(--ba-space-base) 0 120px}
+.topics{padding-inline:var(--ba-page-gutter);gap:var(--ba-space-xs);margin-bottom:var(--ba-space-base)}
+.topics button{border-radius:var(--ba-radius-lg);font-size:var(--ba-size-xxs);letter-spacing:var(--ba-tracking-sm);background:var(--ba-color-surface-primary)}
+.home-carousel{margin:0 0 var(--ba-space-base)}
+.home-carousel>h2{margin:0 var(--ba-page-gutter) var(--ba-space-base)}
+.eyebrow{font:var(--ba-weight-medium) var(--ba-size-xs)/var(--ba-line-xxs) var(--ba-font-body);letter-spacing:var(--ba-tracking-sm);text-transform:uppercase;color:var(--ba-color-text-primary)}
+.horizontal{padding:0 var(--ba-page-gutter) var(--ba-space-base);gap:var(--ba-space-sm);scroll-padding-inline:var(--ba-page-gutter)}
+.horizontal .card{flex:0 0 214px;width:214px}
+.horizontal .card.small{flex-basis:138px;width:138px}
+.home-grid{padding-inline:var(--ba-page-gutter)}
+.home-grid>h2{margin:0 0 var(--ba-space-base)}
+/* RecipeCard large and medium variants share card shape, save size and tokens. */
+.card,.folder{border-radius:var(--ba-radius-xs);box-shadow:var(--ba-card-shadow)}
+.card-title,.folder h2,.drawer-info h2{font-family:var(--ba-font-display);font-weight:var(--ba-weight-bold);letter-spacing:var(--ba-tracking-displaysansmd)}
+.card.large .card-title{font-size:var(--ba-size-md);line-height:var(--ba-line-sm2);height:80px;min-height:80px;padding:var(--ba-space-xs) var(--ba-space-xs) 0;margin:0;text-align:left}
+.card.large .byline{font:var(--ba-weight-regular) var(--ba-size-xs)/var(--ba-line-xxs) var(--ba-font-body);letter-spacing:var(--ba-tracking-sm);padding:0 var(--ba-space-xs);height:14px;min-height:14px;margin:var(--ba-space-xs) 0;text-align:left}
+.card .metadata{font:var(--ba-weight-regular) var(--ba-size-xs2)/var(--ba-line-xxs) var(--ba-font-body);color:var(--ba-color-text-tertiary);padding:var(--ba-space-xs);min-height:31px;border-top:1px solid var(--ba-color-border-subtle)}
+.card.small .card-title{font-size:var(--ba-size-sm);line-height:17px;letter-spacing:var(--ba-tracking-displaysans);height:50px;min-height:50px;padding:var(--ba-space-xs);margin:0}
+.card-save{overflow:hidden}
+.card .card-save{right:var(--ba-space-xs)}
+.card .card-save .icon{width:24px;height:24px}
+.recipe-grid,.folders{gap:var(--ba-space-sm)}
+.content,.recipe-content{padding-inline:var(--ba-page-gutter)}
+.folder h2,.drawer-info h2{font-size:var(--ba-size-md);line-height:var(--ba-line-sm2)}
+.folder-info{padding:var(--ba-space-xs)}
+.folder-header{padding-inline:var(--ba-page-gutter)}
+.folder-header h1{font-family:var(--ba-font-display);font-size:var(--ba-size-displaysansxl);line-height:var(--ba-line-displaysansxl);letter-spacing:var(--ba-tracking-displaysans)}
+.new,.count,.byline,.drawer-info,.sheet-title,.name-form,.input-wrap input,.tabs button,.filters button{font-family:var(--ba-font-body)}
+.count{background:var(--ba-color-background-secondary)}
+.primary{background:var(--ba-color-interactive-primary);color:var(--ba-color-text-inverse,var(--ba-color-surface-primary));border-radius:var(--ba-radius-lg)}
+.sheet{border-radius:var(--ba-radius-base) var(--ba-radius-base) 0 0}
+.recipe-content>h1{font-family:var(--ba-font-display)}
+
+.hero-save .icon[src*="saved-imgBookmark2"],.card-save .icon[src*="saved-imgBookmark2"]{filter:brightness(0) invert(1)}
+.drawer-row[aria-pressed="true"]>.icon,.saved-heading button>.icon,.saved-heading>.icon{filter:brightness(0)}
+.recipe-nav [data-action="save"]>.icon{filter:brightness(0)}
+#toast>.icon{filter:brightness(0) invert(1)}
+/* PageFolders: newest first; two stacked, three with a full-width lead tile. */
+.folder-art[data-count] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.folder-art[data-count]>img{width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:cover}
+.folder-art[data-count="1"]{grid-template-columns:1fr;grid-template-rows:1fr}
+.folder-art[data-count="2"]{grid-template-columns:1fr}
+.folder-art[data-count="3"]>img:first-child{grid-column:1 / -1}
+/* Search Saved entry state — Figma 34332:398886, including focused keyboard. */
+#screen.search-editing .topbar{height:100px;padding-bottom:12px}
+.saved-search-empty{position:absolute;top:234.485px;left:24px;width:345px;height:100px;display:flex;flex-direction:column;align-items:center;padding:0 16px;text-align:center}
+.saved-search-empty>.icon{width:24px;height:24px;flex:none;filter:invert(55%) sepia(54%) saturate(1026%) hue-rotate(318deg) brightness(104%)}
+.saved-search-empty p{font:var(--ba-weight-regular) var(--ba-size-sm)/var(--ba-line-sm) var(--ba-font-body);letter-spacing:var(--ba-tracking-tight);margin:var(--ba-space-base) 0}
+.saved-search-empty>.count{height:22px;font-size:var(--ba-size-xs);line-height:var(--ba-line-xxs);letter-spacing:var(--ba-tracking-sm);flex:none}
+#chrome.search-editing .searchbox{bottom:331px;height:48px;gap:8px}
+#chrome.search-editing .searchbox .input-wrap{height:48px;background:#f5f5f5d9}
+#chrome.search-editing .searchbox>button{width:48px;height:48px;background:#f5f5f5d9;border:1px solid #e5e5e5;flex:none}
+.search-keyboard{position:absolute;bottom:0;left:0;width:393px;height:319px}
+.search-keyboard .keyboard{margin:0;height:319px}
+.search-keyboard button{pointer-events:auto}
+#screen.search-editing .search-content{height:369px;overflow-y:auto;padding-bottom:24px}
+.phone:has(#screen.search-editing) .home-indicator{display:none}
+.search-keyboard{border-radius:24px 24px 0 0;overflow:hidden}
+#chrome.search-editing .searchbox>button{font:32px/1 Arial,sans-serif}
+.searchbox input::placeholder{color:var(--ba-color-text-disabled);opacity:1}
+/* Clamp the text itself, not its padded box, so no extra line peeks through. */
+.card-title>span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card.small .card-title>span{-webkit-line-clamp:2;line-clamp:2;max-height:34px}
+.card.large .card-title>span{-webkit-line-clamp:3;line-clamp:3;max-height:72px}
+.card-open{flex-shrink:0}
+.recent{min-height:0;padding-bottom:var(--ba-space-base);scroll-padding-inline:var(--ba-page-gutter);scroll-snap-type:x proximity}
+.recent>.card{scroll-snap-align:start}
+
+/* Updated Figma folder covers and creation icon. */
+.new{gap:8px}.new .icon{width:18px;height:18px}
+.folder-art.single,.drawer-cover{background:#f5f5f5}
+.folder-art.single>.icon{width:24px;height:24px}
+
+/* Delete-folder riser from the supplied design. */
+.sheet.confirm-delete{height:272px;min-height:0;padding-bottom:0;background:#fff;border-radius:16px 16px 0 0}
+.confirm-delete .handle{height:35px}
+.confirm-delete .delete-message{margin:25px 0 26px;padding:0 16px;text-align:center;font:16px/22px var(--ba-font-body)}
+.confirm-delete .confirm-actions{display:flex;flex-direction:column;gap:16px;padding:0 16px}
+.confirm-delete .confirm-actions button{flex:none;width:100%;height:48px;padding:0 16px;border-radius:32px;background:transparent;color:#1a1a1a;font:500 12px/16px var(--ba-font-body);letter-spacing:1px;text-transform:uppercase}
+.confirm-delete .confirm-actions .danger{background:#ffe1e1;color:#1a1a1a}
+
+/* Revised Saved hierarchy: folders carousel above the complete recipe list. */
+.saved-content{padding-top:16px}
+.saved-content .section-heading{height:24px;margin:0 0 16px}
+.saved-content .eyebrow{margin:0;color:var(--ba-color-text-tertiary)}
+.saved-folder-carousel.recent{display:flex;gap:8px;margin:0 -16px;padding:0 16px 8px;min-height:0;scroll-padding-inline:16px;overflow-x:auto}
+.saved-folder-carousel .folder{flex:0 0 151px;width:151px;min-width:151px;padding-bottom:0}
+.saved-folder-carousel .folder h2{height:48px;min-height:48px;margin:0 0 8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.saved-folder-carousel .folder-info{padding:8px}
+.saved-folder-carousel .folder>.more{bottom:10px}
+.all-saved-list{margin-top:8px}
+.all-saved-heading>div{display:flex;align-items:center;gap:8px}
+.all-saved-search{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.all-saved-search .icon{width:24px;height:24px;filter:brightness(0)}
+.all-saved-list .recipe-grid{gap:12px 8px}
+
+/* Folders launch introduction: explicitly dismissed and persisted. */
+.saved-heading-label{display:flex;align-items:center;gap:8px}
+.folders-intro{height:163px;background:var(--ba-color-background-secondary);border-radius:16px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.folders-intro p{margin:0;padding:0 24px;text-align:center;font:16px/22px var(--ba-font-body)}
+.folders-intro-dismiss{position:absolute;right:5px;top:5px;width:24px;height:24px}
+.folders-intro-new{height:40px;padding:8px 16px;background:#dbea46;border-radius:32px;gap:8px}
+.saved-folders:has(.folders-intro)+.all-saved-list{margin-top:20px}
+.saved-inline-empty{position:relative;padding:40px 0 20px}
+.saved-inline-empty .saved-empty{position:static}
+.empty-bookmark{display:flex;justify-content:center;margin:0 auto 20px}
+.empty-bookmark .icon{width:24px;height:24px;filter:invert(55%) sepia(54%) saturate(1026%) hue-rotate(318deg) brightness(104%)}
