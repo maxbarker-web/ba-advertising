@@ -23,3 +23,7 @@
 
 .ad-logic-note{margin:4px 0 0;color:#999;font:10px/15px var(--ba-font-body);letter-spacing:0}
 .ad-logic-note strong{font-weight:500;color:#ddd}
+
+.approach-list{display:flex;gap:6px;margin-bottom:4px}
+.approach-list>button{flex:1;min-width:0;min-height:40px;padding:8px;border:1px solid #333;border-radius:7px;background:#111;color:#aaa;font:500 11px/15px var(--ba-font-body)}
+.approach-list>button[aria-pressed=true]{background:#dbea46;border-color:#dbea46;color:#1a1a1a}
