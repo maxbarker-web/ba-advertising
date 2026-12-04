@@ -28,3 +28,12 @@ The shell, BA fonts/tokens and 316pt ad units with 300 × 250 creatives reuse th
 Checked desktop/mobile removal of the requested title, links and shortcuts; both remaining options; fallback from old variant 3 URLs; absence of ads within Method; bottom placement above/below comments; recipe selection and mobile overflow.
 
 Typography correction: native RecipeSectionPill uses Work Sans Medium 16/18 with 1pt tracking. Header labels use RecipeHeaderTypography.metadata at 12/14 medium, uppercase, 1pt tracking. Header Chips use sansDetailCapsXsMedium at the same metrics. Header ratings mirror RatingStars (five 14pt stars, whole-number rounding). Ingredient rows use body 18/27, 32pt checkmarks and the native leading inset. Duplicate yield below Ingredients is removed; yield remains in the header card.
+
+
+## Native component composition
+
+The Ingredients implementation follows RecipeIngredientsView+StepsView and IngredientRowView: section divider, 24pt stack spacing, actual ingredient group headings from BA content, 18/27 body rows and original Checked/Unchecked SVGs in 32pt frames. No extra Copy action or duplicate yield is rendered.
+
+The comments implementation follows the portrait RecipeNotesSummary: RECIPE RATING, one horizontal row of rounded score (Owners Narrow 30/32), five selectable 40pt native Star icons with 4pt spacing, a 16/24 count, and the native comments action with Comments icon/Bullet. No duplicated star row or added Ratings & Comments caption. Public BA reviewsCount supplies the button count. Source assets are reused unmodified.
+
+Verified browser geometry, checkbox persistence between variants, ingredient grouping, rating selection, opening comments, mobile bounds and the two unchanged footer placements. App source—not a claimed simulator visual match—is the reference for these corrections.

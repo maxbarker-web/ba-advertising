@@ -38,7 +38,25 @@ export const liveRecipes = [
       "Transfer to a platter and finish with basil and flaky salt."
     ],
     "fetchedAt": "2026-12-04",
-    "methodFormat": "Condensed review summary; original step count retained."
+    "methodFormat": "Condensed review summary; original step count retained.",
+    "ingredientGroups": [
+      {
+        "title": "",
+        "items": [
+          "3 lb. assorted stone fruit (such as nectarines, peaches, plums,\nand/or cherries)",
+          "1½ tsp. sugar, divided",
+          "Kosher salt",
+          "3–4 pickled hot cherry peppers or peperoncini, thinly sliced, plus\n3 Tbsp. brine",
+          "⅔ cup extra-virgin olive oil",
+          "⅓ cup red wine vinegar",
+          "8 oz. rustic bread, thickly sliced, toasted",
+          "4 oz. thinly sliced salami",
+          "½ cup basil leaves, plus more for serving",
+          "Flaky sea salt"
+        ]
+      }
+    ],
+    "reviewCount": 3
   },
   {
     "id": "easy-no-knead-focaccia",
@@ -83,7 +101,23 @@ export const liveRecipes = [
       "Brush with garlic butter, then slice. See the live recipe for storage guidance."
     ],
     "fetchedAt": "2026-12-04",
-    "methodFormat": "Condensed review summary; original step count retained."
+    "methodFormat": "Condensed review summary; original step count retained.",
+    "ingredientGroups": [
+      {
+        "title": "",
+        "items": [
+          "1 (¼-oz.) envelope active dry yeast (about 2¼ tsp.)",
+          "2 tsp. honey",
+          "5 cups (625 g) all-purpose flour, preferably King Arthur brand",
+          "1 Tbsp. plus 2 tsp. Diamond Crystal or 1 Tbsp. Morton kosher salt",
+          "¼ cup plus 2 Tbsp. extra-virgin olive oil, divided, plus more for your hands",
+          "4 Tbsp. unsalted butter, plus more for pan",
+          "Flaky sea salt",
+          "2–4 garlic cloves"
+        ]
+      }
+    ],
+    "reviewCount": 1514
   },
   {
     "id": "ba-best-lasagna",
@@ -147,7 +181,43 @@ export const liveRecipes = [
       "Bake covered, uncover to brown, then rest before serving."
     ],
     "fetchedAt": "2026-12-04",
-    "methodFormat": "Condensed review summary; original step count retained."
+    "methodFormat": "Condensed review summary; original step count retained.",
+    "ingredientGroups": [
+      {
+        "title": "Ragù Bolognese",
+        "items": [
+          "2 lb. ground pork",
+          "1 lb. ground beef chuck (20% fat)",
+          "Kosher salt, freshly ground black pepper",
+          "2 Tbsp. extra-virgin olive oil",
+          "2 oz. pancetta (Italian bacon) or slab bacon, chopped",
+          "1 medium onion, finely chopped",
+          "1 celery stalk, finely chopped",
+          "1 medium carrot, peeled, finely chopped",
+          "6 garlic cloves, sliced",
+          "2 Tbsp. tomato paste",
+          "¾ cup dry white wine",
+          "1 28-oz. can whole peeled tomatoes",
+          "1 cup low-sodium chicken broth",
+          "1 cup whole milk"
+        ]
+      },
+      {
+        "title": "Béchamel and Assembly",
+        "items": [
+          "7 Tbsp. unsalted butter",
+          "¼ cup plus 3 Tbsp. all-purpose flour",
+          "6 cups whole milk",
+          "4 oz. Parmesan cheese, coarsely grated (about 1 cup)",
+          "Pinch of cayenne pepper",
+          "Pinch of ground nutmeg",
+          "Kosher salt, freshly ground black pepper",
+          "1¼ lb. dried lasagna noodles (preferably De Cecco)",
+          "Extra-virgin olive oil (for greasing)"
+        ]
+      }
+    ],
+    "reviewCount": 165
   },
   {
     "id": "classic-chicken-noodle-soup",
@@ -204,7 +274,25 @@ export const liveRecipes = [
       "Finish with dill; adjust seasoning and serve."
     ],
     "fetchedAt": "2026-12-04",
-    "methodFormat": "Condensed review summary; original step count retained."
+    "methodFormat": "Condensed review summary; original step count retained.",
+    "ingredientGroups": [
+      {
+        "title": "",
+        "items": [
+          "1 (3½–4-lb.) whole chicken",
+          "1 Tbsp. plus 1 tsp. Diamond Crystal or 2¼ tsp. Morton kosher salt, plus more",
+          "2 medium onions",
+          "4 medium carrots, peeled, divided",
+          "4 celery stalks, divided",
+          "2 heads of garlic",
+          "½ small bunch dill, divided",
+          "1 Tbsp. black peppercorns",
+          "6 oz. ditalini",
+          "Freshly ground pepper"
+        ]
+      }
+    ],
+    "reviewCount": 220
   },
   {
     "id": "beef-and-bacon-stew",
@@ -270,6 +358,27 @@ export const liveRecipes = [
       "Season and serve with gremolata and bread."
     ],
     "fetchedAt": "2026-12-04",
-    "methodFormat": "Condensed review summary; original step count retained."
+    "methodFormat": "Condensed review summary; original step count retained.",
+    "ingredientGroups": [
+      {
+        "title": "",
+        "items": [
+          "1 750 ml bottle dry red wine",
+          "1 2½-lb. boneless beef chuck roast",
+          "1 tsp. freshly ground black pepper",
+          "1 Tbsp. kosher salt, plus more",
+          "8 oz. bacon",
+          "3 medium red onions",
+          "3 medium carrots",
+          "8 garlic cloves",
+          "4 large sprigs thyme",
+          "2 Tbsp. white miso paste",
+          "2 Tbsp. all-purpose flour",
+          "1 cup parsley leaves and tender stems",
+          "Crusty bread (for serving)"
+        ]
+      }
+    ],
+    "reviewCount": 105
   }
 ];
