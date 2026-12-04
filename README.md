@@ -16,7 +16,7 @@ Each slot retains the Figma geometry: 316pt total height, a labelled 300 × 250 
 
 Retrieved directly from each public page's Recipe structured data on 4 December 2026. Titles, authors, publication dates, ingredients, yields, durations where supplied, aggregate ratings and original step counts are snapshots of that data. Images are downloaded from the live page's BA asset URLs. No recipe is padded with invented steps.
 
-Methods and introductions are **condensed paraphrases for placement review**, not full cooking instructions; every example links to the full live BA recipe. The sidebar identifies this. Comment submissions and user ratings are session-only prototype interactions, not submissions to BA.
+Methods and introductions are **condensed paraphrases for placement review**, not full cooking instructions; source URLs are retained in recipe-data.js for reference. The sidebar identifies condensed text. Comment submissions and user ratings are session-only prototype interactions, not submissions to BA.
 
 | Example | Original steps | Extra version 3 positions | Total ads in version 3 |
 |---|---:|---|---:|
@@ -28,7 +28,7 @@ Methods and introductions are **condensed paraphrases for placement review**, no
 
 ## Review controls
 
-Choose a version and recipe from the controls outside the phone. Numbered slot links jump directly to each ad. Section shortcuts jump to Method, Comments and Similar Recipes. Switching version retains the current reading section where possible. Ingredient checkmarks, saving, session comments and ratings work. Similar Recipes cards open another example while preserving the selected placement version.
+Choose a version and recipe from the controls outside the phone. Numbered slot links jump directly to each ad. Switching version retains the current reading section where possible. Ingredient checkmarks, saving, session comments and ratings work. Similar Recipes cards open another example while preserving the selected placement version.
 
 Copy Version Link shares both selection parameters, e.g. `?variant=3&recipe=beef-and-bacon-stew`. Old prototype URLs fall back to version 1 and the first recipe. Restart clears session interactions and restores version 1 / Panzanella.
 
@@ -43,3 +43,5 @@ Chrome at 1440 × 1000 and 390 × 844: all 15 recipe/version combinations; authe
 Additional test-only step arrays validated the exact 8/9/12/13 boundaries. All ad sections, including those within Method, measured 316pt with a 300 × 250 creative and 12/0/32 padding. These test arrays do not ship as recipe examples.
 
 The shell, BA tokens/fonts and Figma ad styling are reused from the earlier prototype. Historical downloaded Figma source PNGs remain in `design-sources/` with browser derivatives in `assets/`.
+
+Review cleanup: removed the preview title/brand heading, Method/Comments/Similar shortcut buttons, and visible live-recipe source links. Version and recipe selectors remain.
