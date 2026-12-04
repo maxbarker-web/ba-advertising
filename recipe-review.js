@@ -17,8 +17,8 @@ function jump(id){const node=document.getElementById(id);if(!node)return;const s
 function anchor(){const s=Number(getComputedStyle(document.documentElement).getPropertyValue('--device-scale'))||1;return [...screen.querySelectorAll('[data-anchor]')].map(n=>({id:n.id,delta:(n.getBoundingClientRect().top-screen.getBoundingClientRect().top)/s})).filter(n=>n.delta<=160).at(-1);}
 function notify(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2300);}
 function controls(){
- $('#review-controls').innerHTML='<nav class="version-list" aria-label="Footer ad placement">'+variants.map(v=>'<button data-variant="'+v.id+'" aria-pressed="'+(variant===v.id)+'">'+v.title+'</button>').join('')+'</nav><div class="recipe-picker"><label class="visually-hidden" for="recipe-select">Live recipe example</label><select id="recipe-select">'+liveRecipes.map(x=>'<option value="'+x.id+'" '+(active===x.id?'selected':'')+'>'+x.steps.length+' steps · '+esc(x.title)+'</option>').join('')+'</select></div><div class="step-lengths" aria-label="Recipe lengths">'+liveRecipes.map(x=>'<button data-recipe="'+x.id+'" aria-pressed="'+(active===x.id)+'" title="'+esc(x.title)+'">'+x.steps.length+'<span>steps</span></button>').join('')+'</div>';
- $('#recipe-select').onchange=e=>changeRecipe(e.target.value);
+ $('#review-controls').innerHTML='<nav class="version-list" aria-label="Footer ad placement">'+variants.map(v=>'<button data-variant="'+v.id+'" aria-pressed="'+(variant===v.id)+'">'+v.title+'</button>').join('')+'</nav><div class="recipe-picker"><label class="visually-hidden" for="recipe-select">Live recipe example</label><select id="recipe-select">'+liveRecipes.map(x=>'<option value="'+x.id+'" '+(active===x.id?'selected':'')+'>'+x.steps.length+' steps · '+esc(x.title)+'</option>').join('')+'</select></div><div class="step-lengths" aria-label="Recipe lengths">'+liveRecipes.map(x=>'<button data-recipe="'+x.id+'" aria-pressed="'+(active===x.id)+'" title="'+esc(x.title)+'">'+x.steps.length+'<span>steps</span></button>').join('')+'</div><p class="ad-logic-note"><strong>Up to 8 steps:</strong> top ad before Ingredients.<br><strong>9+ steps:</strong> top ad between Ingredients and Method, plus ads after steps 4, 8, 12… (never after the final step).<br><strong>Footer ad:</strong> above or below comments, as selected.</p>';
+ $('#recipe-select').onchange=e=>changeRecipe(e.target.value);fit();
 }
 
 function render(preserveAnchor=false){const old=preserveAnchor?anchor():null,r=rcp(),rating=ratings.get(active)||0;modalOpen=false;screen.inert=false;chrome.inert=false;layers.innerHTML='';
@@ -34,7 +34,8 @@ function render(preserveAnchor=false){const old=preserveAnchor?anchor():null,r=r
  if(r.steps.length>8)steps.forEach((node,i)=>{const n=i+1;if(n%4===0&&n<steps.length)node.insertAdjacentHTML('afterend',ad('step-ad-'+n));});
  const recirc=screen.querySelector('.recipe-content>.home-carousel');recirc.id='similar-recipes';
  screen.querySelectorAll('[id]').forEach(n=>n.dataset.anchor=n.id);
- screen.querySelector('.description').insertAdjacentHTML('afterend',ad('top-ad'));
+ if(r.steps.length>8)screen.querySelector('#method-heading').insertAdjacentHTML('beforebegin',ad('top-ad'));
+ else screen.querySelector('.description').insertAdjacentHTML('afterend',ad('top-ad'));
  screen.querySelector('#rating-unit').insertAdjacentHTML(variant==='2'?'beforebegin':'afterend',ad('bottom-ad'));
  if(!r.time)screen.querySelector('.facts>div:last-child').remove();
  if(old){const target=document.getElementById(old.id);if(target){const s=Number(getComputedStyle(document.documentElement).getPropertyValue('--device-scale'))||1;screen.scrollTop+=(target.getBoundingClientRect().top-screen.getBoundingClientRect().top)/s-old.delta;}}else screen.scrollTop=0;
@@ -61,5 +62,5 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{if(e.target.matches('[data-ingredient]')){const set=checks.get(active)||new Set(),i=Number(e.target.dataset.ingredient);e.target.checked?set.add(i):set.delete(i);checks.set(active,set);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Tab'&&modalOpen){const a=[...layers.querySelectorAll('button,textarea')],first=a[0],last=a.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 $('#reset').onclick=()=>{variant='1';active=liveRecipes[0].id;saved.clear();checks.clear();ratings.clear();comments.clear();$('#toast').hidden=true;render();};
-function fit(){const desktop=innerWidth>=1000;const w=desktop?innerWidth-400:innerWidth-26;const h=innerHeight-(desktop?56:180);const s=Math.max(.27,Math.min(1,w/415,h/874));document.documentElement.style.setProperty('--device-scale',s);$('.device-wrap').style.width=415*s+'px';$('.device-wrap').style.height=874*s+'px';}
+function fit(){const desktop=innerWidth>=1000;const top=desktop?0:Math.ceil($('#review-controls').getBoundingClientRect().height)+20;document.documentElement.style.setProperty('--review-top-space',top+'px');const w=desktop?innerWidth-400:innerWidth-26;const h=innerHeight-(desktop?56:top+16);const s=Math.max(.27,Math.min(1,w/415,h/874));document.documentElement.style.setProperty('--device-scale',s);$('.device-wrap').style.width=415*s+'px';$('.device-wrap').style.height=874*s+'px';}
 addEventListener('resize',fit);fit();render();

@@ -2,7 +2,7 @@
 
 ## Recipe layout
 
-The recipe renderer and recipe/card styles are copied from the folders prototype (commit 3c676b1). Recipe-specific redesign overrides are removed. The two review options remain Footer Ad Below Comments and Footer Ad Above Comments. The top ad stays after the description and before Ingredients.
+The recipe renderer and recipe/card styles are copied from the folders prototype (commit 3c676b1). Recipe-specific redesign overrides are removed. The two review options remain Footer Ad Below Comments and Footer Ad Above Comments. For recipes with up to eight steps, the top ad is after the description and before Ingredients. For nine or more steps it moves between Ingredients and Method.
 
 `recipe-metadata.css` keeps header values and all card time labels on one line, with ellipsis and a protected gap before labels/ratings.
 
@@ -37,3 +37,5 @@ Run `python3 -m http.server 8771` here to preview locally.
 Verified all 10 recipe/footer combinations: rendered step text equals the full retrieved method arrays; insertion after the correct complete steps; no terminal ad; footer placement; ad dimensions. Test-only 8/9/12/13/16/17-step arrays verified threshold boundaries and do not ship as examples. Single-line time truncation and mobile document bounds also pass.
 
 Compact review chrome: every breakpoint shows only the two footer options, live recipe dropdown and five step-count buttons. The former sidebar labels, slot list, explanatory copy and separate share action are removed. The phone is centered and fits below the controls. The left-aligned comments heading has no divider or extra top padding.
+
+Preview controls stay on the left from 1000px upward and above the phone below that width. A short note explains the up-to-eight versus nine-plus top-slot rule, ads after every four steps (never after the final step), and the selected footer position. The phone sizing accounts for the note on smaller screens.
