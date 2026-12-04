@@ -35,3 +35,5 @@ Version/recipe selections have shareable URLs. Restart restores the first recipe
 Run `python3 -m http.server 8771` here to preview locally.
 
 Verified all 10 recipe/footer combinations: rendered step text equals the full retrieved method arrays; insertion after the correct complete steps; no terminal ad; footer placement; ad dimensions. Test-only 8/9/12/13/16/17-step arrays verified threshold boundaries and do not ship as examples. Single-line time truncation and mobile document bounds also pass.
+
+Compact review chrome: every breakpoint shows only the two footer options, live recipe dropdown and five step-count buttons. The former sidebar labels, slot list, explanatory copy and separate share action are removed. The phone is centered and fits below the controls. The left-aligned comments heading has no divider or extra top padding.
