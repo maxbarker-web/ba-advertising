@@ -12,3 +12,5 @@
 #rating-unit{border-top:0;margin-top:16px;padding-top:0}
 #rating-unit>.eyebrow:first-child{text-align:left;margin:0 0 16px}
 .method:has(+#rating-unit)>section:last-child{border-bottom:0;padding-bottom:0}
+/* One divider above comments; the preceding method divider stays suppressed. */
+#rating-unit{border-top:1px solid var(--ba-color-border-default);padding-top:16px}
