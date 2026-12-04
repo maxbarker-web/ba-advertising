@@ -8,3 +8,7 @@
 .method>.ad-unit{padding:12px 0 32px;border:0;margin:24px -16px;height:316px;min-height:316px}
 .method p{white-space:pre-line}
 .method>p.eyebrow{font:500 12px/14px var(--ba-font-body);letter-spacing:1px;text-transform:uppercase;margin:24px 0 0}
+/* Compact, left-aligned comments heading without the section divider. */
+#rating-unit{border-top:0;margin-top:16px;padding-top:0}
+#rating-unit>.eyebrow:first-child{text-align:left;margin:0 0 16px}
+.method:has(+#rating-unit)>section:last-child{border-bottom:0;padding-bottom:0}
