@@ -26,3 +26,5 @@ The shell, BA fonts/tokens and 316pt ad units with 300 × 250 creatives reuse th
 ## Verification
 
 Checked desktop/mobile removal of the requested title, links and shortcuts; both remaining options; fallback from old variant 3 URLs; absence of ads within Method; bottom placement above/below comments; recipe selection and mobile overflow.
+
+Typography correction: native RecipeSectionPill uses Work Sans Medium 16/18 with 1pt tracking. Header labels use RecipeHeaderTypography.metadata at 12/14 medium, uppercase, 1pt tracking. Header Chips use sansDetailCapsXsMedium at the same metrics. Header ratings mirror RatingStars (five 14pt stars, whole-number rounding). Ingredient rows use body 18/27, 32pt checkmarks and the native leading inset. Duplicate yield below Ingredients is removed; yield remains in the header card.
