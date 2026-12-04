@@ -7,7 +7,7 @@ let variant=['1','2'].includes(params.get('variant'))?params.get('variant'):'1';
 let active=liveRecipes.find(r=>r.id===params.get('recipe'))?.id||liveRecipes[0].id;
 const rcp=()=>liveRecipes.find(r=>r.id===active);
 let toastTimer,saved=new Set(),checks=new Map(),ratings=new Map(),comments=new Map(),modalOpen=false;
-const variants=[{id:'1',title:'Below comments',subtitle:'Bottom ad before Similar Recipes',preferred:true},{id:'2',title:'Above comments',subtitle:'Bottom ad before ratings & comments'}];
+const variants=[{id:'1',title:'Footer ad below comments',subtitle:'Bottom ad before Similar Recipes',preferred:true},{id:'2',title:'Footer ad above comments',subtitle:'Bottom ad before ratings & comments'}];
 function slotPlan(r=rcp()){
  const plan=[{id:'top-ad',label:'Above ingredients'}];
  plan.push({id:'bottom-ad',label:variant==='2'?'Before comments':'Before Similar Recipes'});return plan;

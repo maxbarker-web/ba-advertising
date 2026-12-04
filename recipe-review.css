@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* Step rules must not override the dimensions or padding of inserted ad sections. */
 .method>.ad-unit{padding:12px 0 32px;border:0}
+
+@media(max-width:760px){.version-list strong{white-space:normal;display:block;max-width:155px;font-size:11px;line-height:15px}#review-controls .version-list>button{min-height:49px;align-items:center}}
