@@ -1,0 +1,42 @@
+[
+  {
+    "recipe": "stone-fruit-and-salami-panzanella",
+    "steps": 4,
+    "methodSha256": "401ca6e0991a9ad58dd21e1d17fc7951ee1d6b15b4ed1a9dff842cdb6e3501a0",
+    "mcpContentId": "6a105aa034b54393e1220a0b",
+    "mcpRevision": 11,
+    "publishedUrl": "https://www.bonappetit.com/recipe/stone-fruit-and-salami-panzanella"
+  },
+  {
+    "recipe": "easy-no-knead-focaccia",
+    "steps": 7,
+    "methodSha256": "9b03d7f0f5ccbd747458c26f4cc2594af311703b01182043d657b535bf18d324",
+    "mcpContentId": "5e4eb4e18200ea0008394b72",
+    "mcpRevision": 1625,
+    "publishedUrl": "https://www.bonappetit.com/recipe/easy-no-knead-focaccia"
+  },
+  {
+    "recipe": "ba-best-lasagna",
+    "steps": 9,
+    "methodSha256": "a1d4fea050c6a200af19d5c91cdc48bbf1cb0e851cb6121b96fc579d4ef9f1b1",
+    "mcpContentId": "5a789030c01d2022c67ac6ca",
+    "mcpRevision": 212,
+    "publishedUrl": "https://www.bonappetit.com/recipe/ba-best-lasagna"
+  },
+  {
+    "recipe": "classic-chicken-noodle-soup",
+    "steps": 12,
+    "methodSha256": "b5c39ec59dda1d6bfbb44df1cdf40472e08c9aecb5c04d00ed6da5f954ac311a",
+    "mcpContentId": "5e0f5eb0f544a5000880077b",
+    "mcpRevision": 260,
+    "publishedUrl": "https://www.bonappetit.com/recipe/classic-chicken-noodle-soup"
+  },
+  {
+    "recipe": "beef-and-bacon-stew",
+    "steps": 15,
+    "methodSha256": "e19b55468a7898841595384ea4ec0a10b773aa59b7d7c7a5c24661fd2d04e9db",
+    "mcpContentId": "5c06a55bc226b52ce6b07a7b",
+    "mcpRevision": 140,
+    "publishedUrl": "https://www.bonappetit.com/recipe/beef-and-bacon-stew"
+  }
+]

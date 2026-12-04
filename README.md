@@ -1,30 +1,37 @@
 # BA recipe ad placement review
 
-This preview now reuses the recipe page from the folders prototype, as requested.
+## Recipe layout
 
-## Recipe page source
+The recipe renderer and recipe/card styles are copied from the folders prototype (commit 3c676b1). Recipe-specific redesign overrides are removed. The two review options remain Footer Ad Below Comments and Footer Ad Above Comments. The top ad stays after the description and before Ingredients.
 
-`folder-recipe-page.js` is copied from the folders prototype's `renderRecipe` and `card` functions at commit `3c676b1`. Its data bindings are adapted for the existing live BA recipe examples. Recipe styles are byte-for-byte copies of the folders prototype's `style.css`, `v2.css` and `ba-components.css`, under `folders-*` names. No native-component styling overrides are applied to the recipe page. `recipe-review.css` styles only the outside review controls; `advertising.css` adds only ad slots and their margins.
+`recipe-metadata.css` keeps header values and all card time labels on one line, with ellipsis and a protected gap before labels/ratings.
 
-The Ingredients, Copy action, rating/comments summary, Tap to Rate, Write a Comment, Similar Recipes cards and recipe toolbar use the folders implementation. Placeholder cake copy and fixed counts in the original renderer are replaced with the selected recipe's actual data; no duplicate servings line is added below Ingredients.
+## Real recipe content and provenance
 
-## Footer options
+The five BA recipe records were located and hydrated with StackForge MCP keyword_search/get_content on 4 December 2026. The connected MongoDB records and Databricks content retrieval do **not** contain recipe instructions. Full, unabridged instructions were therefore fetched from the canonical published BA URLs returned by those records, using each page's Recipe JSON-LD. No generated or condensed method text remains.
 
-- **Footer ad below comments:** bottom slot follows the comments unit and precedes Similar Recipes.
-- **Footer ad above comments:** bottom slot precedes the comments unit.
+`recipe-content-provenance.json` records the MCP content ID/revision, published URL, original step count and SHA-256 of each method array. No raw MCP documents, embeddings, credentials or unrelated internal metadata are bundled. `recipe-data.js` contains the full instructions and matching source information. Ingredient lists and method section headings retain their published text; the introductory dek comes from the MCP record where supplied.
 
-The top slot remains after the description and before Ingredients. Between Steps is removed; old variant 3 links fall back to variant 1.
+## Ads for long recipes
 
-## Content and interactions
+For **both** footer options, recipes with more than eight actual published steps get an ad after every four steps where another step follows. Ads are siblings between complete steps; they never split a step or appear after the final step.
 
-The five BA examples (4, 7, 9, 12 and 15 steps) retain the live website data retrieved on 4 December 2026. Methods and introductions are condensed for review. No live-recipe links or extra preview heading/section shortcuts are displayed. Checkmarks, ratings, saves and comments are local preview interactions.
+| Recipe | Steps | Ads between steps | Total slots including top/footer |
+|---|---:|---|---:|
+| Stone Fruit and Salami Panzanella | 4 | None | 2 |
+| Easy No-Knead Focaccia | 7 | None | 2 |
+| BA's Best Lasagna | 9 | After 4 and 8 | 4 |
+| Classic Chicken Noodle Soup | 12 | After 4 and 8 | 4 |
+| Beef and Bacon Stew | 15 | After 4, 8 and 12 | 5 |
 
-Version/recipe URLs remain shareable. Restart resets the preview. The folders prototype itself is unchanged.
+Exactly eight steps gets no injected ad. Twelve steps does not get an ad after step 12. Sixteen steps does not get an ad after 16. The removed Between Steps option is not reinstated; this rule applies to both remaining footer options.
 
-## Preview and verification
+All slots are 316pt high with a 300 × 250 creative. Method section padding and borders do not override ad geometry.
 
-Run `python3 -m http.server 8771` in this folder and open http://localhost:8771.
+## Controls and verification
 
-Verified copied stylesheet equality, original folders Ingredients/comments DOM, both footer positions, ingredient checkmark persistence across variants, rating selection, comment sheet, mobile bounds and absence of browser JavaScript errors.
+Version/recipe selections have shareable URLs. Restart restores the first recipe/version and clears session interactions. Ingredients, saves, comments and ratings are local demo interactions. The folders prototype itself is unchanged.
 
-Metadata overflow: recipe-metadata.css keeps header values and card time text to one line with an ellipsis. Header labels and card ratings cannot shrink; an 8pt gap is retained. Verified with the long focaccia duration in the header and Similar Recipes cards.
+Run `python3 -m http.server 8771` here to preview locally.
+
+Verified all 10 recipe/footer combinations: rendered step text equals the full retrieved method arrays; insertion after the correct complete steps; no terminal ad; footer placement; ad dimensions. Test-only 8/9/12/13/16/17-step arrays verified threshold boundaries and do not ship as examples. Single-line time truncation and mobile document bounds also pass.

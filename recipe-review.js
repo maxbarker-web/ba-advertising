@@ -1,5 +1,5 @@
 import {renderFolderRecipe} from './folder-recipe-page.js?v=10';
-import {liveRecipes} from './recipe-data.js?v=9';
+import {liveRecipes} from './recipe-data.js?v=12';
 const $=s=>document.querySelector(s),screen=$('#screen'),chrome=$('#chrome'),layers=$('#layers');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>'<img class="icon" src="assets/'+n+'.svg" alt="">';
@@ -14,13 +14,14 @@ let toastTimer,saved=new Set(),checks=new Map(),ratings=new Map(),comments=new M
 const variants=[{id:'1',title:'Footer ad below comments',subtitle:'Bottom ad before Similar Recipes',preferred:true},{id:'2',title:'Footer ad above comments',subtitle:'Bottom ad before ratings & comments'}];
 function slotPlan(r=rcp()){
  const plan=[{id:'top-ad',label:'Above ingredients'}];
+ if(r.steps.length>8)for(let step=4;step<r.steps.length;step+=4)plan.push({id:'step-ad-'+step,label:'After Step '+step});
  plan.push({id:'bottom-ad',label:variant==='2'?'Before comments':'Before Similar Recipes'});return plan;
 }
 function ad(id){return '<section id="'+id+'" data-anchor="'+id+'" class="ad-unit" aria-label="Advertisement"><span class="ad-label">Advertisement</span><div class="ad-creative">300 × 250</div></section>';}
 function jump(id){const node=document.getElementById(id);if(!node)return;const s=Number(getComputedStyle(document.documentElement).getPropertyValue('--device-scale'))||1;screen.scrollTo({top:screen.scrollTop+(node.getBoundingClientRect().top-screen.getBoundingClientRect().top)/s-100,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function anchor(){const s=Number(getComputedStyle(document.documentElement).getPropertyValue('--device-scale'))||1;return [...screen.querySelectorAll('[data-anchor]')].map(n=>({id:n.id,delta:(n.getBoundingClientRect().top-screen.getBoundingClientRect().top)/s})).filter(n=>n.delta<=160).at(-1);}
 function notify(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2300);}
-function controls(){const r=rcp(),plan=slotPlan();$('#review-controls').innerHTML='<p class="control-label">Placement version</p><nav class="version-list" aria-label="Placement versions">'+variants.map(v=>'<button data-variant="'+v.id+'" aria-pressed="'+(variant===v.id)+'"><span class="version-number">0'+v.id+'</span><span><strong>'+v.title+'</strong>'+(v.preferred?'<em>Preferred</em>':'')+'<small>'+v.subtitle+'</small></span></button>').join('')+'</nav><div class="recipe-picker"><label class="control-label" for="recipe-select">Live recipe example</label><select id="recipe-select">'+liveRecipes.map(x=>'<option value="'+x.id+'" '+(active===x.id?'selected':'')+'>'+x.steps.length+' steps · '+esc(x.title)+'</option>').join('')+'</select><div class="step-lengths" aria-label="Recipe lengths">'+liveRecipes.map(x=>'<button data-recipe="'+x.id+'" aria-pressed="'+(active===x.id)+'" title="'+esc(x.title)+'">'+x.steps.length+'<span>steps</span></button>').join('')+'</div></div><div class="placement-plan"><span class="control-label">'+plan.length+' ad slots in this version</span><div>'+plan.map((p,i)=>'<button data-jump="'+p.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+p.label+' <b>↓</b></button>').join('')+'</div></div><button class="share-review" data-action="share">Copy this version’s link ↗</button><p class="review-footnote">Live BA ingredients, metadata and original step counts. Method text condensed for review. Retrieved 4 Dec 2026.</p>';
+function controls(){const r=rcp(),plan=slotPlan();$('#review-controls').innerHTML='<p class="control-label">Placement version</p><nav class="version-list" aria-label="Placement versions">'+variants.map(v=>'<button data-variant="'+v.id+'" aria-pressed="'+(variant===v.id)+'"><span class="version-number">0'+v.id+'</span><span><strong>'+v.title+'</strong>'+(v.preferred?'<em>Preferred</em>':'')+'<small>'+v.subtitle+'</small></span></button>').join('')+'</nav><div class="recipe-picker"><label class="control-label" for="recipe-select">Live recipe example</label><select id="recipe-select">'+liveRecipes.map(x=>'<option value="'+x.id+'" '+(active===x.id?'selected':'')+'>'+x.steps.length+' steps · '+esc(x.title)+'</option>').join('')+'</select><div class="step-lengths" aria-label="Recipe lengths">'+liveRecipes.map(x=>'<button data-recipe="'+x.id+'" aria-pressed="'+(active===x.id)+'" title="'+esc(x.title)+'">'+x.steps.length+'<span>steps</span></button>').join('')+'</div></div><div class="placement-plan"><span class="control-label">'+plan.length+' ad slots in this version</span><div>'+plan.map((p,i)=>'<button data-jump="'+p.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+p.label+' <b>↓</b></button>').join('')+'</div></div><button class="share-review" data-action="share">Copy this version’s link ↗</button><p class="review-footnote">Full BA recipe steps. Recipes over 8 steps include an ad after every 4 steps, where another step follows.</p>';
  $('#recipe-select').onchange=e=>changeRecipe(e.target.value);
 }
 function render(preserveAnchor=false){const old=preserveAnchor?anchor():null,r=rcp(),plan=slotPlan(),rating=ratings.get(active)||0;modalOpen=false;screen.inert=false;chrome.inert=false;layers.innerHTML='';
@@ -31,6 +32,9 @@ function render(preserveAnchor=false){const old=preserveAnchor?anchor():null,r=r
  screen.querySelector('.recipe-content>h1').id='recipe-top';
  const headers=screen.querySelectorAll('.recipe-section-heading');headers[0].id='ingredients';headers[1].id='method-heading';
  screen.querySelectorAll('.method>section').forEach((n,i)=>{n.id='step-'+(i+1);n.dataset.step=i+1;});
+ const steps=[...screen.querySelectorAll('.method>section[data-step]')];
+ steps.forEach((node,i)=>{const title=r.sections[i];if(title&&title!==r.sections[i-1]){const heading=document.createElement('p');heading.className='eyebrow';heading.textContent=title;node.before(heading);}});
+ if(r.steps.length>8)steps.forEach((node,i)=>{const n=i+1;if(n%4===0&&n<steps.length)node.insertAdjacentHTML('afterend',ad('step-ad-'+n));});
  const recirc=screen.querySelector('.recipe-content>.home-carousel');recirc.id='similar-recipes';
  screen.querySelectorAll('[id]').forEach(n=>n.dataset.anchor=n.id);
  screen.querySelector('.description').insertAdjacentHTML('afterend',ad('top-ad'));

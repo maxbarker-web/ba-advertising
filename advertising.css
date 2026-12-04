@@ -3,3 +3,8 @@
 .ad-label{height:10px;font:500 10px/10px var(--ba-font-body);letter-spacing:1px;text-transform:uppercase;color:#a3a3a3}
 .ad-creative{width:300px;height:250px;min-height:250px;background:#d0d0ff;display:flex;align-items:center;justify-content:center;font:400 12px/14px var(--ba-font-body)}
 .recipe-content>.ad-unit{margin:24px -16px}
+
+/* Ads between steps keep their own geometry, independent of step section styles. */
+.method>.ad-unit{padding:12px 0 32px;border:0;margin:24px -16px;height:316px;min-height:316px}
+.method p{white-space:pre-line}
+.method>p.eyebrow{font:500 12px/14px var(--ba-font-body);letter-spacing:1px;text-transform:uppercase;margin:24px 0 0}
