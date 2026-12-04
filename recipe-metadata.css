@@ -1,0 +1,7 @@
+/* Keep metadata labels/ratings visible while long values truncate on one line. */
+.facts>div{min-width:0;gap:8px}
+.facts>div>span:first-child{flex:0 0 auto;white-space:nowrap}
+.facts>div>b{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .metadata{min-width:0;gap:8px;align-items:center}
+.card .metadata>span:first-child{min-width:0;flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .metadata>span:last-child{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}

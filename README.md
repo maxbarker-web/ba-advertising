@@ -26,3 +26,5 @@ Version/recipe URLs remain shareable. Restart resets the preview. The folders pr
 Run `python3 -m http.server 8771` in this folder and open http://localhost:8771.
 
 Verified copied stylesheet equality, original folders Ingredients/comments DOM, both footer positions, ingredient checkmark persistence across variants, rating selection, comment sheet, mobile bounds and absence of browser JavaScript errors.
+
+Metadata overflow: recipe-metadata.css keeps header values and card time text to one line with an ellipsis. Header labels and card ratings cannot shrink; an 8pt gap is retained. Verified with the long focaccia duration in the header and Similar Recipes cards.
