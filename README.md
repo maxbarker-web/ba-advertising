@@ -1,30 +1,45 @@
-# Bon Appétit advertising prototype
+# Bon Appétit recipe advertising review
 
-Standalone browser prototype for reviewing the BA app ad map. Based on the Ad Map section in The BA App Figma file (section 28352:142285). Reuses the interactive saving/folders prototype shell and BA fonts/tokens; it does not change the iOS app.
+Recipe-only iteration of the BA advertising prototype. The existing live URL now offers three recipe placement versions. Other app pages are not linked or rendered by this entry point; the earlier app-wide implementation remains in Git history.
 
-## Preview
+## Placement versions
 
-Run `python3 -m http.server 8771` in this directory, then open http://localhost:8771. No installation, build, login, tracking, or ad service is required.
+1. **Below comments (preferred):** top ad after description / before Ingredients; bottom ad after the ratings/comments unit and before Similar Recipes.
+2. **Above comments:** same top ad; bottom ad immediately before the ratings/comments unit.
+3. **Between steps:** top ad moves after the Method heading, before Step 1. For recipes with **more than eight steps**, insert an ad after each complete four-step group where another step follows. Bottom ad uses version 1's preferred placement.
 
-## Pages and placement rules
+No ad is inserted after the final step: that would create another bottom slot immediately before the ratings/comments section. Exactly eight steps gets no additional insertion. Twelve steps gets ads after 4 and 8; fifteen gets ads after 4, 8 and 12.
 
-- Home: four 300 × 250 units, after For You; after Cook Tonight; after the second video row; and before Bake Club / Most Popular. Section order follows the supplied Home ad map.
-- Recipe: after the description, before Ingredients; and after Similar Recipes.
-- Search results, collection, Summer tag: one unit after each complete six-card group (three rows). Twelve-card demonstration, two units each.
-- Saved page and folder flows remain accessible through the app tab. Saved is omitted from the outside review-page shortcuts. No ad placements were specified for Saved.
+Each slot retains the Figma geometry: 316pt total height, a labelled 300 × 250 creative, #eee surface and #d0d0ff placeholder. Step styles explicitly exclude inserted ad sections from their own padding/borders.
 
-Each ad unit is 316 points high: 12 top padding, 10 label, 12 gap, 250 creative, 32 bottom padding. Units are labelled Advertisement and use the design's #eee surface and #d0d0ff placeholder.
+## Content from the live BA website
 
-Use the outside page shortcuts or normal app navigation. Home hero opens the full recipe; collection titles open their collection; topic chips open the Summer tag. Desktop review controls include Next Advert, Figma placeholders, Sample Creative, and No Fill. Sample creative is an illustrative house-ad treatment; No Fill collapses empty ad slots for comparison. These two review options are prototype assumptions, not additional requirements from Figma.
+Retrieved directly from each public page's Recipe structured data on 4 December 2026. Titles, authors, publication dates, ingredients, yields, durations where supplied, aggregate ratings and original step counts are snapshots of that data. Images are downloaded from the live page's BA asset URLs. No recipe is padded with invented steps.
 
-Search, filters, alphabetical sort, saved recipes, folders, ingredient checkboxes, ratings, comments, and recipe sharing work with local demo data. Some repeated content and abbreviated recipe detail for other cards are demo content. Video cards are static preview thumbnails. There is no live ad loading or ad clickthrough.
+Methods and introductions are **condensed paraphrases for placement review**, not full cooking instructions; every example links to the full live BA recipe. The sidebar identifies this. Comment submissions and user ratings are session-only prototype interactions, not submissions to BA.
 
-Page URLs support `?page=home`, `?page=search`, `?page=collection`, `?page=tag`, and `?recipe=panzanella`. Local demo data uses the separate `ba-advertising-v1` storage key. Restart clears this prototype's state.
+| Example | Original steps | Extra version 3 positions | Total ads in version 3 |
+|---|---:|---|---:|
+| [Stone Fruit and Salami Panzanella](https://www.bonappetit.com/recipe/stone-fruit-and-salami-panzanella) | 4 | None | 2 |
+| [Easy No-Knead Focaccia](https://www.bonappetit.com/recipe/easy-no-knead-focaccia) | 7 | None | 2 |
+| [BA's Best Lasagna](https://www.bonappetit.com/recipe/ba-best-lasagna) | 9 | After 4, 8 | 4 |
+| [Classic Chicken Noodle Soup](https://www.bonappetit.com/recipe/classic-chicken-noodle-soup) | 12 | After 4, 8 | 4 |
+| [Beef and Bacon Stew](https://www.bonappetit.com/recipe/beef-and-bacon-stew) | 15 | After 4, 8, 12 | 5 |
 
-## Assets
+## Review controls
 
-Figma exports were downloaded on 1 December 2026. Original PNG bytes are retained in `design-sources/`; browser-sized WebP derivatives are served from `assets/`. SVG icons are original exports. BA fonts and base assets were reused from the previous prototype. No temporary Figma URLs are used at runtime.
+Choose a version and recipe from the controls outside the phone. Numbered slot links jump directly to each ad. Section shortcuts jump to Method, Comments and Similar Recipes. Switching version retains the current reading section where possible. Ingredient checkmarks, saving, session comments and ratings work. Similar Recipes cards open another example while preserving the selected placement version.
+
+Copy Version Link shares both selection parameters, e.g. `?variant=3&recipe=beef-and-bacon-stew`. Old prototype URLs fall back to version 1 and the first recipe. Restart clears session interactions and restores version 1 / Panzanella.
+
+## Local preview
+
+Run `python3 -m http.server 8771` from this directory, then open http://localhost:8771. No install, build, login or live ad service is needed.
 
 ## Verification
 
-Checked in Chrome at 1440 × 1000 and 390 × 844: all five pages, correct ad counts and dimensions, six-card placement, image loading, next-ad jump, display modes, recipe/back navigation, filters, empty search, tag navigation, and mobile horizontal overflow. No JavaScript errors observed.
+Chrome at 1440 × 1000 and 390 × 844: all 15 recipe/version combinations; authentic 4/7/9/12/15 step counts; correct top/bottom positions; no ad after a final step; all source photographs load; ingredient state across versions; session ratings/comments; mobile overflow; recipe/version deep links; no other page navigation; no JavaScript errors.
+
+Additional test-only step arrays validated the exact 8/9/12/13 boundaries. All ad sections, including those within Method, measured 316pt with a 300 × 250 creative and 12/0/32 padding. These test arrays do not ship as recipe examples.
+
+The shell, BA tokens/fonts and Figma ad styling are reused from the earlier prototype. Historical downloaded Figma source PNGs remain in `design-sources/` with browser derivatives in `assets/`.
